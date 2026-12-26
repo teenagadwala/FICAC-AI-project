@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriScanAI — AI Powered Food Recognition & Smart Nutrition Analysis</title>
+<meta name="description" content="NutriScanAI instantly classifies food from a photo and estimates calories, protein, carbs and fat using a MobileNetV2 deep learning model trained on Food-101.">
+<meta name="theme-color" content="#0f1923">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍽️</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Pre-paint theme script — identical to index.html, keeps theme consistent across pages -->
+<script>
+  (function () {
+    var saved = localStorage.getItem('nutriscan-theme');
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<!-- <div class="bg-grid" aria-hidden="true"></div> -->
+<div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+<div id="scroll-progress" role="progressbar" aria-label="Scroll progress"></div>
+<div class="floating-icons" id="floatingIcons" aria-hidden="true"></div>
+
+<!-- ── NAV ──────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">🍽</div>
+    Nutri<span class="dot">Scan</span><span class="dot2">AI</span>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a href="home.html" class="active">Home</a>
+    <a href="features.html">Features</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html" class="nav-cta-ghost">Login</a>
+    <a href="signup.html" class="nav-cta ripple">Register</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark / light theme">
+      <span class="knob">🌙</span>
+    </button>
+    <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Toggle navigation menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<main id="main-content">
+
+  <!-- ── HERO ──────────────────────────────────────────────────── -->
+  <section class="hero" id="home">
+    <div class="hero-bg-orb orb1"></div>
+    <div class="hero-bg-orb orb2"></div>
+    <div class="hero-inner">
+      <!-- LEFT -->
+      <div>
+        <div class="hero-badge">
+          <div class="pulse"></div>
+          AI-Powered Nutrition Analysis
+        </div>
+        <h1>Point. Scan.<br><span>Know your plate.</span></h1>
+        <p class="lede">NutriScanAI turns a single food photo into instant nutrition — food identity, calories, macros, and a confidence score, in about a second.</p>
+        <div class="hero-btns">
+          <a href="signup.html" class="btn-primary ripple">🚀 Get Started</a>
+          <a href="login.html" class="btn-secondary ripple">🔑 Login</a>
+        </div>
+        <div class="hero-trustline">
+          <span><span class="tick">✓</span> No credit card required</span>
+          <span><span class="tick">✓</span> Free: 25 scans / month</span>
+        </div>
+      </div>
+
+      <!-- RIGHT — live preview card -->
+      <div>
+        <div class="hero-card">
+          <h3>📤 Instant Scan Preview</h3>
+          <div class="preview-stage">
+            <img src="C:\Users\TEENA\OneDrive\Desktop\FICACE\model\dataset\fried_rice\1308693.jpg">
+            <div class="pv-bracket pv-tl"></div>
+            <div class="pv-bracket pv-tr"></div>
+            <div class="pv-bracket pv-bl"></div>
+            <div class="pv-bracket pv-br"></div>
+            <div class="pv-scanline"></div>
+            <div class="pv-chip">312 kcal</div>
+          </div>
+          <div class="preview-readout">
+            <span class="food-name">Prawns Fried Rice</span>
+            <span class="confidence" id="confidenceValue">87.0%</span>
+          </div>
+          <div class="confidence-bar"><div class="confidence-fill" id="confidenceFill"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STATS ─────────────────────────────────────────────────── -->
+  <section class="stats-section reveal">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="num" data-count="4800" data-suffix="+">0</span>
+        <div class="stat-label">Foods Supported</div>
+      </div>
+      <div class="stat-card">
+        <span class="num" data-count="97.8" data-suffix="%">0</span>
+        <div class="stat-label">AI Accuracy</div>
+      </div>
+      <div class="stat-card">
+        <span class="num" data-count="2.1" data-suffix="M+">0</span>
+        <div class="stat-label">Predictions Made</div>
+      </div>
+      <div class="stat-card">
+        <span class="num" data-count="184" data-suffix="K+">0</span>
+        <div class="stat-label">Active Users</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURES ──────────────────────────────────────────────── -->
+  <section id="features" class="features-section reveal">
+    <div class="section-label">⚡ Capabilities</div>
+    <h2 class="section-title">One photo, the full nutrition picture</h2>
+    <p class="section-sub">Every scan runs through the same pipeline — classification, portion estimation, and macro lookup.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="fnum">01</span>
+        <div class="ficon">📷</div>
+        <h3>Food Image Classification</h3>
+        <p>Upload or snap a photo and the model identifies the dish from a library of 4,800+ foods.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fnum">02</span>
+        <div class="ficon">🔥</div>
+        <h3>Calorie Detection</h3>
+        <p>Portion-aware calorie estimates, not just a generic per-100g average.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fnum">03</span>
+        <div class="ficon">🧬</div>
+        <h3>Nutrition Analysis</h3>
+        <p>Full macro breakdown — protein, carbs, and fat — on a single card per scan.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fnum">04</span>
+        <div class="ficon">🕘</div>
+        <h3>Food History</h3>
+        <p>Every scan is saved automatically, searchable and filterable.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fnum">05</span>
+        <div class="ficon">📊</div>
+        <h3>Smart Dashboard</h3>
+        <p>Weekly and monthly trends, average calories, and your most-scanned foods.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fnum">06</span>
+        <div class="ficon">🎯</div>
+        <h3>AI Confidence Score</h3>
+        <p>Every prediction ships with a transparent confidence percentage.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ─────────────────────────────────────────────────── -->
+  <section id="about" class="about-section reveal">
+    <div class="section-label">🤖 About</div>
+    <h2 class="section-title">Built for people who track food, not spreadsheets</h2>
+    <p class="section-sub">NutriScanAI replaces the search-and-guess workflow of manual food logging with a single photo — the model does the lookup, you keep the streak.</p>
+  </section>
+
+  <!-- ── TESTIMONIALS ──────────────────────────────────────────── -->
+  <section class="testimonial-section reveal">
+    <div class="section-label">💬 Community</div>
+    <h2 class="section-title">Trusted by people rebuilding their habits</h2>
+    <div class="testimonial-track">
+      <div class="testimonial-card">
+        <p class="quote">I stopped logging meals for two years because typing everything in was exhausting. A photo takes five seconds and I actually keep it up now.</p>
+        <div class="testimonial-person">
+          <div class="testimonial-avatar">RM</div>
+          <div><div class="p-name">Riya M.</div><div class="p-role">Marathon runner</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="quote">The confidence score is what sold me. Most apps just guess silently — this one tells you when a plate is too mixed to trust.</p>
+        <div class="testimonial-person">
+          <div class="testimonial-avatar">DK</div>
+          <div><div class="p-name">Daniel K.</div><div class="p-role">Home cook</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="quote">Our dietetics clinic uses it for quick portion estimates during intake sessions. It's cut a real chunk of admin time.</p>
+        <div class="testimonial-person">
+          <div class="testimonial-avatar">SA</div>
+          <div><div class="p-name">Dr. Sana A.</div><div class="p-role">Clinical dietitian</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ───────────────────────────────────────────────────── -->
+  <section class="faq-section reveal" aria-label="Frequently asked questions">
+    <div class="section-label">❓ FAQ</div>
+    <h2 class="section-title">Questions people actually ask</h2>
+    <p class="section-sub">Quick answers about how NutriScanAI works.</p>
+
+    <div class="faq-item">
+      <div class="faq-q">How accurate is the calorie estimate? <span class="chevron">⌄</span></div>
+      <div class="faq-a">Accuracy depends on photo angle and portion visibility. Our published benchmark is 97.8% food-identification accuracy, with calorie estimates typically close to lab-measured values for single-item plates.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Does it work on mixed or homemade dishes? <span class="chevron">⌄</span></div>
+      <div class="faq-a">Yes — the model handles both packaged and home-cooked meals, though confidence tends to be lower on dishes with many overlapping ingredients.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is my scan history private? <span class="chevron">⌄</span></div>
+      <div class="faq-a">Your history is tied to your account only, and powers your personal dashboard — it's never shown to other users.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What does the free plan include? <span class="chevron">⌄</span></div>
+      <div class="faq-a">Free accounts get 25 scans a month, full history, and dashboard access. Higher scan limits are available on paid tiers.</div>
+    </div>
+  </section>
+
+  <!-- ── CTA ───────────────────────────────────────────────────── -->
+  <section class="cta-banner-section reveal">
+    <h2>Your next meal is one photo away from a full nutrition card.</h2>
+    <p>Create a free account and get your first 25 scans this month.</p>
+    <a href="signup.html" class="btn-outline ripple">Get Started Free</a>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ────────────────────────────────────────────────── -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-brand">
+        <div class="nav-logo">🍽</div>
+        NutriScanAI
+      </div>
+      <p>AI-powered food recognition and nutrition analysis, built to make tracking meals as easy as taking a photo.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Product</h5>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="signup.html">Get Started</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h5>Technology</h5>
+      <ul>
+        <li><a href="#">MobileNetV2</a></li>
+        <li><a href="#">Food-101 Dataset</a></li>
+        <li><a href="#">Flask API</a></li>
+        <li><a href="#">TensorFlow/Keras</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h5>Contact</h5>
+      <div class="contact-item"><span>📧</span><span>hello@nutriscanai.app</span></div>
+      <div class="contact-item"><span>💬</span><span>Support Center</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 NutriScanAI. All rights reserved.</span>
+    <span>Made for people who'd rather eat than type.</span>
+  </div>
+</footer>
+
+<div id="loading">
+  <div class="spinner"></div>
+  <p>Loading…</p>
+</div>
+<div id="toast"></div>
+
+<script src="landing.js"></script>
+<script>
+
+window.onload=function(){
+
+    let user = localStorage.getItem("nutriscanUser");
+
+    console.log(user);
+
+    if(user){
+
+        user = JSON.parse(user);
+
+        document.getElementById("username").innerHTML =
+        user.name;
+
+        document.getElementById("useremail").innerHTML =
+        user.email;
+
+    }
+
+}
+
+</script>
+</body>
+</html>

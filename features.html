@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Features - NutriScanAI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --green:#2ECC71;
+    --green-d:#1aab5a;
+    --orange:#F39C12;
+    --dark:#0f1923;
+    --bg:#f8fafc;
+    --border:#e2e8f0;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+}
+
+/* NAVBAR */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    height:68px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 2rem;
+}
+
+.nav-brand{
+    font-family:'Syne',sans-serif;
+    font-weight:800;
+    font-size:1.25rem;
+}
+
+.green{
+    color:var(--green);
+}
+
+.orange{
+    color:var(--orange);
+}
+
+.nav-links{
+    display:flex;
+    gap:2rem;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#4a5568;
+    font-weight:600;
+}
+
+.nav-links a:hover{
+    color:var(--green);
+}
+
+/* HERO */
+
+.hero{
+    min-height:55vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+
+    background:
+    linear-gradient(
+    135deg,
+    #0f1923 0%,
+    #1a2f1e 50%,
+    #0f1923 100%
+    );
+
+    color:white;
+    padding:60px 20px;
+}
+
+.hero h1{
+    font-family:'Syne',sans-serif;
+    font-size:4rem;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:700px;
+    color:rgba(255,255,255,.75);
+    font-size:1.1rem;
+}
+
+/* SECTION */
+
+.section{
+    max-width:1300px;
+    margin:auto;
+    padding:80px 20px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-family:'Syne',sans-serif;
+    font-size:2.3rem;
+}
+
+/* FEATURES */
+
+.features-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.feature-card{
+    background:white;
+    border-radius:22px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    transition:.3s;
+    border-top:4px solid var(--green);
+}
+
+.feature-card:hover{
+    transform:translateY(-8px);
+}
+
+.feature-icon{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.feature-card h3{
+    font-family:'Syne',sans-serif;
+    color:var(--green);
+    margin-bottom:10px;
+}
+
+.feature-card p{
+    color:#555;
+    line-height:1.7;
+}
+
+/* HIGHLIGHTS */
+
+.highlights{
+    margin-top:70px;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.highlight{
+    background:white;
+    border-radius:20px;
+    text-align:center;
+    padding:35px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.highlight h2{
+    color:var(--green);
+    font-family:'Syne',sans-serif;
+    font-size:2.7rem;
+}
+
+.highlight p{
+    color:#666;
+}
+
+/* CTA */
+
+.cta{
+    margin-top:80px;
+
+    background:linear-gradient(
+    135deg,
+    #0f1923,
+    #1a2f1e
+    );
+
+    border-radius:30px;
+    padding:60px;
+    text-align:center;
+    color:white;
+}
+
+.cta h2{
+    font-family:'Syne',sans-serif;
+    font-size:2.5rem;
+    margin-bottom:15px;
+}
+
+.cta p{
+    color:rgba(255,255,255,.75);
+    margin-bottom:25px;
+}
+
+.btn{
+    display:inline-block;
+    background:linear-gradient(
+    135deg,
+    var(--green),
+    #27ae60
+    );
+
+    color:white;
+    padding:14px 28px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* FOOTER */
+
+footer{
+    background:#0f1923;
+    color:white;
+    text-align:center;
+    padding:40px;
+    margin-top:80px;
+}
+
+footer p{
+    color:rgba(255,255,255,.7);
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.6rem;
+}
+
+.nav-links{
+    gap:1rem;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="nav-brand">
+Nutri<span class="green">Scan</span><span class="orange">AI</span>
+</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="features.html">Features</a>
+<a href="contact.html">Contact</a>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h1>Powerful <span class="green">Features</span></h1>
+
+<p>
+Explore the AI-powered capabilities behind NutriScanAI's food recognition
+and calorie estimation system.
+</p>
+
+</section>
+
+<section class="section">
+
+<div class="section-title">
+<h2>Core Features</h2>
+</div>
+
+<div class="features-grid">
+
+<div class="feature-card">
+<div class="feature-icon">🍽️</div>
+<h3>Food Classification</h3>
+<p>
+Identify food categories using MobileNetV2 trained on Food-101 dataset.
+</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">🔥</div>
+<h3>Calorie Estimation</h3>
+<p>
+Instantly estimate calorie content from recognized food images.
+</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">📊</div>
+<h3>Nutrition Analysis</h3>
+<p>
+View detailed protein, carbohydrate and fat breakdown.
+</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">⚡</div>
+<h3>Real-Time Prediction</h3>
+<p>
+Fast image processing with Flask backend and deep learning model.
+</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">📈</div>
+<h3>Interactive Visualizations</h3>
+<p>
+Doughnut charts, progress bars and calorie meters for better insights.
+</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">📱</div>
+<h3>Responsive Design</h3>
+<p>
+Works seamlessly across desktops, tablets and mobile devices.
+</p>
+</div>
+
+</div>
+
+<div class="highlights">
+
+<div class="highlight">
+<h2>101</h2>
+<p>Food Categories</p>
+</div>
+
+<div class="highlight">
+<h2>93%</h2>
+<p>Model Accuracy</p>
+</div>
+
+<div class="highlight">
+<h2>&lt;2s</h2>
+<p>Prediction Speed</p>
+</div>
+
+<div class="highlight">
+<h2>24/7</h2>
+<p>Availability</p>
+</div>
+
+</div>
+
+<div class="cta">
+
+<h2>Ready to Try NutriScanAI?</h2>
+
+<p>
+Upload your food image and get instant nutritional insights powered by AI.
+</p>
+
+<a href="index.html#upload" class="btn">
+🚀 Analyze Food Now
+</a>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>NutriScanAI</h2>
+
+<p>
+Food Image Classification & Calorie Estimation Using Deep Learning
+</p>
+
+</footer>
+
+</body>
+</html>

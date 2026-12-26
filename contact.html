@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact - NutriScanAI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --green:#2ECC71;
+    --orange:#F39C12;
+    --dark:#0f1923;
+    --bg:#f8fafc;
+    --white:#ffffff;
+    --border:#e2e8f0;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:#333;
+}
+
+/* NAVBAR */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    height:68px;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:0 2rem;
+}
+
+.nav-brand{
+    font-family:'Syne',sans-serif;
+    font-size:1.25rem;
+    font-weight:800;
+}
+
+.green{
+    color:var(--green);
+}
+
+.orange{
+    color:var(--orange);
+}
+
+.nav-links{
+    display:flex;
+    gap:2rem;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#4a5568;
+    font-weight:600;
+}
+
+.nav-links a:hover{
+    color:var(--green);
+}
+
+/* HERO */
+
+.hero{
+    min-height:50vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    background:
+    linear-gradient(
+    135deg,
+    #0f1923 0%,
+    #1a2f1e 50%,
+    #0f1923 100%
+    );
+
+    color:white;
+    padding:60px 20px;
+}
+
+.hero h1{
+    font-family:'Syne',sans-serif;
+    font-size:4rem;
+}
+
+.hero p{
+    margin-top:15px;
+    color:rgba(255,255,255,.75);
+}
+
+/* CONTACT */
+
+.contact-section{
+    max-width:1200px;
+    margin:auto;
+    padding:80px 20px;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.glass-card{
+    background:rgba(255,255,255,.75);
+    backdrop-filter:blur(20px);
+
+    border-radius:25px;
+    padding:35px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+/* FORM */
+
+.glass-card h2{
+    font-family:'Syne',sans-serif;
+    margin-bottom:20px;
+    color:var(--green);
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:14px;
+
+    border:1px solid #ddd;
+    border-radius:12px;
+
+    font-size:15px;
+}
+
+textarea{
+    resize:none;
+}
+
+.btn{
+    background:linear-gradient(
+    135deg,
+    var(--green),
+    #27ae60
+    );
+
+    color:white;
+    border:none;
+
+    padding:14px 30px;
+    border-radius:50px;
+
+    font-weight:600;
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+/* INFO CARD */
+
+.info-card{
+    background:
+    linear-gradient(
+    135deg,
+    #0f1923,
+    #1a2f1e
+    );
+
+    color:white;
+}
+
+.info-card h2{
+    color:white;
+}
+
+.info-item{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.icon{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(255,255,255,.1);
+    font-size:1.4rem;
+}
+
+.socials{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+}
+
+.social{
+    width:50px;
+    height:50px;
+
+    border-radius:50%;
+    background:rgba(255,255,255,.12);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:1.2rem;
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.social:hover{
+    background:var(--green);
+}
+
+/* POPUP */
+
+.popup{
+    position:fixed;
+    top:30px;
+    right:30px;
+
+    background:var(--green);
+    color:white;
+
+    padding:16px 24px;
+    border-radius:12px;
+
+    font-weight:600;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+    opacity:0;
+    transform:translateY(-30px);
+
+    transition:.4s;
+}
+
+.popup.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* FOOTER */
+
+footer{
+    background:#0f1923;
+    color:white;
+
+    text-align:center;
+    padding:40px;
+}
+
+footer p{
+    color:rgba(255,255,255,.7);
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.contact-section{
+    grid-template-columns:1fr;
+}
+
+.hero h1{
+    font-size:2.6rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="nav-brand">
+Nutri<span class="green">Scan</span><span class="orange">AI</span>
+</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="features.html">Features</a>
+<a href="contact.html">Contact</a>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h1>Contact Us</h1>
+
+<p>
+Have questions about NutriScanAI? We'd love to hear from you.
+</p>
+
+</section>
+
+<section class="contact-section">
+
+<!-- FORM -->
+
+<div class="glass-card">
+
+<h2>Send Message</h2>
+
+<form id="contactForm">
+
+<div class="form-group">
+<label>Name</label>
+<input type="text" required>
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" required>
+</div>
+
+<div class="form-group">
+<label>Message</label>
+<textarea rows="6" required></textarea>
+</div>
+
+<button class="btn" type="submit">
+📨 Send Message
+</button>
+
+</form>
+
+</div>
+
+<!-- INFO -->
+
+<div class="glass-card info-card">
+
+<h2>Developer Information</h2>
+
+<div class="info-item">
+<div class="icon">👨‍💻</div>
+<div>
+<h3>Your Name</h3>
+<p>Final Year B.Tech Student</p>
+</div>
+</div>
+
+<div class="info-item">
+<div class="icon">🏫</div>
+<div>
+<h3>Your College</h3>
+<p>Computer Science Department</p>
+</div>
+</div>
+
+<div class="info-item">
+<div class="icon">📧</div>
+<div>
+<h3>Email</h3>
+<p>yourmail@gmail.com</p>
+</div>
+</div>
+
+<div class="info-item">
+<div class="icon">📱</div>
+<div>
+<h3>Phone</h3>
+<p>+91 XXXXX XXXXX</p>
+</div>
+</div>
+
+<div class="socials">
+
+<div class="social">🌐</div>
+<div class="social">💼</div>
+<div class="social">📸</div>
+<div class="social">🐙</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>NutriScanAI</h2>
+
+<p>
+Food Image Classification & Calorie Estimation Using Deep Learning
+</p>
+
+</footer>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+✅ Message Sent Successfully!
+</div>
+
+<script>
+
+const form = document.getElementById('contactForm');
+const popup = document.getElementById('popup');
+
+form.addEventListener('submit', function(e){
+
+e.preventDefault();
+
+popup.classList.add('show');
+
+setTimeout(()=>{
+popup.classList.remove('show');
+},3000);
+
+form.reset();
+
+});
+
+</script>
+
+</body>

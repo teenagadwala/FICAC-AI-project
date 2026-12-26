@@ -1,0 +1,26 @@
+{
+  "pizza": {
+    "calories": 266,
+    "protein": 11,
+    "carbs": 33,
+    "fat": 10
+  },
+  "burger": {
+    "calories": 354,
+    "protein": 17,
+    "carbs": 29,
+    "fat": 18
+  },
+  "salad": {
+    "calories": 120,
+    "protein": 5,
+    "carbs": 15,
+    "fat": 4
+  },
+  "sushi": {
+    "calories": 150,
+    "protein": 8,
+    "carbs": 20,
+    "fat": 3
+  }
+}

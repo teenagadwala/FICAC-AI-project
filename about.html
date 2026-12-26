@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About - NutriScanAI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --green:#2ECC71;
+    --green-d:#1aab5a;
+    --orange:#F39C12;
+    --dark:#0f1923;
+    --mid:#1e2d3d;
+    --bg:#f8fafc;
+    --white:#ffffff;
+    --border:#e2e8f0;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+}
+
+/* NAVBAR */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    height:68px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 2rem;
+}
+
+.nav-brand{
+    font-family:'Syne',sans-serif;
+    font-weight:800;
+    font-size:1.3rem;
+}
+
+.green{
+    color:var(--green);
+}
+
+.orange{
+    color:var(--orange);
+}
+
+.nav-links{
+    display:flex;
+    gap:2rem;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#4a5568;
+    font-weight:600;
+}
+
+.nav-links a:hover{
+    color:var(--green);
+}
+
+/* HERO */
+
+.hero{
+    min-height:55vh;
+    background:linear-gradient(
+        135deg,
+        #0f1923 0%,
+        #1a2f1e 50%,
+        #0f1923 100%
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    color:white;
+    padding:50px 20px;
+}
+
+.hero h1{
+    font-family:'Syne',sans-serif;
+    font-size:4rem;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:1.1rem;
+    max-width:700px;
+    color:rgba(255,255,255,.75);
+}
+
+/* CONTENT */
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:70px 20px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-family:'Syne',sans-serif;
+    font-size:2.2rem;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 8px 32px rgba(0,0,0,.08);
+    transition:.3s;
+    border-top:4px solid var(--green);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    color:var(--green);
+    margin-bottom:15px;
+    font-family:'Syne',sans-serif;
+}
+
+.card p{
+    color:#555;
+    line-height:1.7;
+}
+
+.card ul{
+    padding-left:20px;
+}
+
+.card li{
+    margin-bottom:10px;
+}
+
+/* STATS */
+
+.stats{
+    margin-top:60px;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.stat-box{
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 8px 32px rgba(0,0,0,.08);
+}
+
+.stat-box h2{
+    color:var(--green);
+    font-family:'Syne',sans-serif;
+    font-size:2.5rem;
+}
+
+.stat-box p{
+    color:#666;
+}
+
+/* FOOTER */
+
+footer{
+    background:var(--dark);
+    color:white;
+    text-align:center;
+    padding:40px;
+    margin-top:60px;
+}
+
+footer p{
+    color:rgba(255,255,255,.7);
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.5rem;
+}
+
+.nav-links{
+    gap:1rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="nav-brand">
+Nutri<span class="green">Scan</span><span class="orange">AI</span>
+</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="features.html">Features</a>
+<a href="contact.html">Contact</a>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h1>About <span class="green">NutriScanAI</span></h1>
+
+<p>
+AI-Powered Food Image Classification and Calorie Estimation System
+using Deep Learning and Computer Vision.
+</p>
+
+</section>
+
+<section class="container">
+
+<div class="section-title">
+<h2>Project Overview</h2>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>🎯 Objective</h3>
+<p>
+NutriScanAI helps users identify food items from images and estimate
+their nutritional values including calories, protein, carbohydrates,
+and fats.
+</p>
+</div>
+
+<div class="card">
+<h3>🧠 Deep Learning Model</h3>
+<p>
+The system uses MobileNetV2 with transfer learning trained on the
+Food-101 dataset for accurate food classification.
+</p>
+</div>
+
+<div class="card">
+<h3>⚡ Real-Time Prediction</h3>
+<p>
+Users can upload a food image and receive instant predictions through
+a Flask-powered backend API.
+</p>
+</div>
+
+<div class="card">
+<h3>🛠 Technologies Used</h3>
+<ul>
+<li>TensorFlow</li>
+<li>Keras</li>
+<li>MobileNetV2</li>
+<li>Flask API</li>
+<li>Food-101 Dataset</li>
+<li>HTML, CSS & JavaScript</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>📊 Nutrition Analysis</h3>
+<p>
+The application estimates calories and displays nutritional
+information such as protein, carbohydrates and fat content.
+</p>
+</div>
+
+<div class="card">
+<h3>🚀 Future Scope</h3>
+<p>
+Future improvements include portion size estimation,
+meal recommendations, diet tracking and personalized nutrition plans.
+</p>
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-box">
+<h2>101</h2>
+<p>Food Classes</p>
+</div>
+
+<div class="stat-box">
+<h2>93%</h2>
+<p>Model Accuracy</p>
+</div>
+
+<div class="stat-box">
+<h2>&lt;2s</h2>
+<p>Prediction Time</p>
+</div>
+
+<div class="stat-box">
+<h2>Food-101</h2>
+<p>Dataset Used</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>NutriScanAI</h2>
+
+<p>
+Final Year Project • Food Image Classification & Calorie Estimation
+Using Deep Learning
+</p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — NutriScanAI</title>
+<meta name="description" content="Log in to NutriScanAI to scan food, track calories, and view your nutrition history.">
+<meta name="theme-color" content="#0f1923">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍽️</text></svg>">
+ 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+ 
+<script>
+  (function () {
+    var saved = localStorage.getItem('nutriscan-theme');
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+ 
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<a href="#loginForm" class="skip-link">Skip to login form</a>
+ 
+<div class="auth-shell">
+ 
+  <!-- ============ LEFT: brand / context ============ -->
+  <aside class="auth-aside">
+    <div class="hero-bg-orb orb1"></div>
+    <div class="hero-bg-orb orb2"></div>
+ 
+    <a href="landing.html" class="nav-brand">
+      <div class="nav-logo">🍽</div>
+      Nutri<span class="dot">Scan</span><span class="dot2">AI</span>
+    </a>
+ 
+    <div class="auth-aside-copy">
+      <h1>Your last scan is waiting for you.</h1>
+      <p>Log back in to keep your streak going, review your macros, and pick up your history exactly where you left off.</p>
+    </div>
+ 
+    <div class="auth-aside-readout">
+      <span class="label">Recent scan</span>
+      <div class="food-name">Paneer Tikka Bowl</div>
+      <div class="row"><span>Calories</span><b>486 kcal</b></div>
+      <div class="row"><span>Protein</span><b>28 g</b></div>
+      <div class="row"><span>Confidence</span><b>96.4%</b></div>
+    </div>
+  </aside>
+ 
+  <!-- ============ RIGHT: form ============ -->
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <a href="landing.html" class="auth-back">← Back to home</a>
+      <h2>Welcome back</h2>
+      <p class="auth-sub">Log in to continue scanning and tracking your meals.</p>
+ 
+      <form id="loginForm" data-auth-form="login" novalidate>
+        <div class="field">
+          <input type="email" id="loginEmail" placeholder=" " required autocomplete="email">
+          <label for="loginEmail">Email address</label>
+          <div class="hint"></div>
+        </div>
+ 
+        <div class="field field-password">
+          <input type="password" id="loginPassword" placeholder=" " required autocomplete="current-password">
+          <label for="loginPassword">Password</label>
+          <button type="button" class="pw-toggle" aria-label="Show password">Show</button>
+          <div class="hint"></div>
+        </div>
+ 
+        <div class="field-row">
+          <label class="remember-me">
+            <input type="checkbox" name="remember"> Remember me
+          </label>
+          <a href="forgot_password.html" class="forgot-link">Forgot password?</a>
+        </div>
+ 
+        <button type="submit" class="auth-submit btn-primary ripple">
+          <span class="btn-label">Log In</span>
+          <span class="spinner-sm"></span>
+        </button>
+      </form>
+ 
+      <div class="auth-divider">or continue with</div>
+ 
+      <button type="button" class="social-btn btn-outline ripple">
+        <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.6-6 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l6-6C34.6 5.1 29.6 3 24 3 12.4 3 3 12.4 3 24s9.4 21 21 21 21-9.4 21-21c0-1.2-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.1 8 3l6-6C34.6 5.1 29.6 3 24 3c-7.4 0-13.8 4.2-17.7 10.4z"/><path fill="#4CAF50" d="M24 45c5.5 0 10.4-1.9 14.3-5.1l-6.6-5.4C29.6 36 26.9 37 24 37c-5.3 0-9.7-3.4-11.3-8l-6.6 5.1C9.9 40.6 16.4 45 24 45z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.2-4.2 5.5l6.6 5.4C40.6 36.6 44 30.9 44 24c0-1.2-.1-2.4-.4-3.5z"/></svg>
+        Continue with Google
+      </button>
+ 
+      <p class="auth-footer-line">Don't have an account? <a href="signup.html">Create one</a></p>
+    </div>
+  </div>
+</div>
+ 
+<!-- ============ Success popup ============ -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-modal">
+    <div class="success-icon">✓</div>
+    <h3>Welcome back</h3>
+    <p>Login successful. Redirecting to NutriScanAI…</p>
+    <a href="index.html" class="btn-primary" style="width:100%;">Continue</a>
+  </div>
+</div>
+ 
+<div id="toast"></div>
+ 
+<script src="auth.js"></script>
+</body>
+</html>

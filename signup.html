@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create your account — NutriScanAI</title>
+<meta name="description" content="Create a free NutriScanAI account and get 25 AI-powered food scans a month.">
+<meta name="theme-color" content="#0f1923">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍽️</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Pre-paint theme script — identical contract to landing.html -->
+<script>
+  (function () {
+    var saved = localStorage.getItem('nutriscan-theme');
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="signup.css">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+
+<!-- ── NAV ──────────────────────────────────────────────────── -->
+<nav>
+  <a href="landing.html" class="nav-brand">
+    <div class="nav-logo">🍽</div>
+    Nutri<span class="dot">Scan</span><span class="dot2">AI</span>
+  </a>
+  <div class="nav-right">
+    <span class="nav-hint">Already have an account?</span>
+    <a href="login.html" class="nav-cta-ghost">Log in</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark / light theme">
+      <span class="knob">🌙</span>
+    </button>
+  </div>
+</nav>
+
+<main id="main-content">
+  <div class="auth-shell">
+
+    <!-- ── LEFT — brand panel ─────────────────────────────── -->
+    <section class="auth-visual" aria-hidden="true">
+      <div class="auth-visual-orb orb1"></div>
+      <div class="auth-visual-orb orb2"></div>
+      <div class="auth-visual-inner">
+        <div class="hero-badge">
+          <div class="pulse"></div>
+          Join 184K+ people tracking smarter
+        </div>
+        <h1>Your next meal is<br><span>one photo away.</span></h1>
+        <p class="lede">Snap a photo, get calories, macros, and a confidence score back in about a second — no searching, no manual logging.</p>
+
+        <ul class="auth-perks">
+          <li><span class="perk-ico">📷</span> Identifies 4,800+ foods instantly</li>
+          <li><span class="perk-ico">🔥</span> Portion-aware calorie estimates</li>
+          <li><span class="perk-ico">📊</span> Weekly trends on your dashboard</li>
+        </ul>
+
+        <div class="auth-quote">
+          <p>"A photo takes five seconds and I actually keep it up now."</p>
+          <div class="auth-quote-person">
+            <div class="testimonial-avatar">RM</div>
+            <div><div class="p-name">Riya M.</div><div class="p-role">Marathon runner</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── RIGHT — signup form ────────────────────────────── -->
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <h2>Create your free account</h2>
+          <p>25 scans a month, no credit card required.</p>
+        </div>
+
+        <form id="signupForm" novalidate>
+          <div class="form-group">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Alex Rivera" autocomplete="name" required>
+            <span class="field-error" id="fullNameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            <span class="field-error" id="emailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input type="password" id="password" name="password" placeholder="Create a password" autocomplete="new-password" required minlength="8">
+              <button type="button" class="input-icon-btn" id="togglePassword" aria-label="Show password">👁</button>
+            </div>
+            <div class="strength-meter" id="strengthMeter" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <span class="field-hint" id="strengthLabel">Use 8+ characters</span>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm password</label>
+            <div class="input-wrap">
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" autocomplete="new-password" required>
+              <button type="button" class="input-icon-btn" id="toggleConfirmPassword" aria-label="Show password">👁</button>
+            </div>
+            <span class="field-error" id="confirmPasswordError"></span>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="terms" name="terms" required>
+            <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+          </label>
+
+          <button type="submit" class="btn-primary auth-submit ripple">Create free account</button>
+        </form>
+
+        <div class="auth-divider"><span>or</span></div>
+
+        <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<div id="toast"></div>
+
+<script src="signup.js"></script>
+</body>
+</html>

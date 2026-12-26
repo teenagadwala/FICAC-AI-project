@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NutriScanAI — Dashboard</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<!-- Plotly -->
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<!-- jsPDF for report export -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+/* ============================================================
+   NutriScanAI — Design tokens
+   Palette: forest → mint green paired with a warm citrus orange.
+   Display face: Sora (geometric, confident, good for big numbers)
+   Body face: Inter | Data/mono face: JetBrains Mono (for stats)
+   Signature element: the "scan ring" — a circular health-score
+   gauge whose sweep animates like a scan-line, echoed as a thin
+   accent rule under the logo and around active nav items.
+============================================================ */
+:root{
+  --green-900:#062e21;
+  --green-700:#0f6b4c;
+  --green-500:#1fae7c;
+  --green-400:#34d399;
+  --green-300:#7ce8c1;
+  --orange-600:#c2530f;
+  --orange-500:#e8690f;
+  --orange-400:#fb923c;
+  --orange-300:#ffb877;
+
+  --bg:#f4f9f6;
+  --bg-alt:#ffffff;
+  --surface:rgba(255,255,255,0.6);
+  --surface-solid:#ffffff;
+  --border:rgba(15,107,76,0.14);
+  --text:#0c231c;
+  --text-dim:#4d6a60;
+  --text-faint:#7f9a90;
+  --shadow:0 8px 30px rgba(6,46,33,0.08);
+  --radius:18px;
+  --blur:14px;
+}
+
+[data-theme="dark"]{
+  --bg:#0a1712;
+  --bg-alt:#0d1f18;
+  --surface:rgba(18,38,30,0.55);
+  --surface-solid:#12261e;
+  --border:rgba(52,211,153,0.16);
+  --text:#eafaf2;
+  --text-dim:#a9c9bd;
+  --text-faint:#6e8c81;
+  --shadow:0 8px 30px rgba(0,0,0,0.35);
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter', sans-serif;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(52,211,153,0.10), transparent 45%),
+    radial-gradient(circle at 90% 10%, rgba(251,146,60,0.10), transparent 40%),
+    var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  transition:background .4s ease, color .4s ease;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Sora', sans-serif;}
+.mono{font-family:'JetBrains Mono', monospace;}
+
+::selection{ background: var(--green-400); color:#062e21; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+}
+
+/* ---------- Layout scaffolding ---------- */
+.container{ max-width:1360px; margin:0 auto; padding:0 24px; }
+
+/* ---------- Navbar ---------- */
+.navbar{
+  position:sticky; top:0; z-index:100;
+  backdrop-filter:blur(var(--blur));
+  -webkit-backdrop-filter:blur(var(--blur));
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+.navbar-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 24px; max-width:1360px; margin:0 auto;
+}
+.brand{ display:flex; align-items:center; gap:10px; }
+.brand-mark{
+  width:36px; height:36px; border-radius:10px;
+  background:conic-gradient(from 200deg, var(--green-400), var(--orange-400), var(--green-400));
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Sora'; font-weight:800; color:#04241a; font-size:15px;
+  box-shadow:0 0 0 3px rgba(52,211,153,0.12);
+}
+.brand-text{ font-family:'Sora'; font-weight:700; font-size:18px; letter-spacing:-0.02em; }
+.brand-text span{ color:var(--orange-500); }
+.brand-sub{
+  height:2px; width:34px; margin-top:4px;
+  background:linear-gradient(90deg, var(--green-400), var(--orange-400));
+  border-radius:2px;
+}
+
+.nav-links{ display:flex; gap:6px; align-items:center; }
+.nav-links a{
+  text-decoration:none; color:var(--text-dim); font-size:14px; font-weight:600;
+  padding:8px 14px; border-radius:10px; transition:.25s;
+}
+.nav-links a:hover, .nav-links a.active{ color:var(--text); background:rgba(52,211,153,0.12); }
+.nav-links a.active{ box-shadow:inset 0 0 0 1px var(--border); }
+
+.nav-actions{ display:flex; align-items:center; gap:10px; }
+.icon-btn{
+  width:38px; height:38px; border-radius:11px; border:1px solid var(--border);
+  background:var(--surface-solid); cursor:pointer; display:flex; align-items:center; justify-content:center;
+  color:var(--text); font-size:16px; transition:.2s;
+}
+.icon-btn:hover{ transform:translateY(-1px); box-shadow:var(--shadow); }
+.user-chip{
+  display:flex; align-items:center; gap:8px; padding:6px 12px 6px 6px;
+  border-radius:100px; border:1px solid var(--border); background:var(--surface-solid);
+  cursor:pointer; font-size:13px; font-weight:600;
+}
+.user-avatar{
+  width:26px; height:26px; border-radius:50%;
+  background:linear-gradient(135deg, var(--green-400), var(--orange-400));
+  display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:#04241a;
+}
+
+@media (max-width:900px){
+  .nav-links{ display:none; }
+}
+
+/* ---------- Hero / header ---------- */
+.hero{ padding:38px 0 12px; }
+.hero-title{ font-size:clamp(26px,3.2vw,38px); font-weight:800; letter-spacing:-0.02em; }
+.hero-title .accent{ color:var(--orange-500); }
+.hero-sub{ color:var(--text-dim); margin-top:6px; font-size:15px; max-width:640px; }
+.hero-meta{ display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+.pill{
+  font-size:12.5px; font-weight:600; padding:6px 12px; border-radius:100px;
+  background:var(--surface-solid); border:1px solid var(--border); color:var(--text-dim);
+  display:flex; align-items:center; gap:6px;
+}
+.pill .dot{ width:7px; height:7px; border-radius:50%; background:var(--green-400); }
+
+/* ---------- Section headers ---------- */
+.section{ padding:34px 0; }
+.section-head{ display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap; gap:10px; }
+.section-eyebrow{ font-size:12px; text-transform:uppercase; letter-spacing:.14em; color:var(--green-500); font-weight:700; }
+.section-title{ font-size:22px; font-weight:800; margin-top:4px; letter-spacing:-0.01em; }
+.section-actions{ display:flex; gap:8px; }
+.btn{
+  font-family:'Inter'; font-weight:600; font-size:13.5px; padding:9px 16px; border-radius:11px;
+  border:1px solid var(--border); background:var(--surface-solid); color:var(--text); cursor:pointer;
+  display:inline-flex; align-items:center; gap:8px; transition:.2s;
+}
+.btn:hover{ transform:translateY(-1px); box-shadow:var(--shadow); }
+.btn-primary{
+  background:linear-gradient(135deg, var(--green-500), var(--green-400)); color:#04241a; border:none;
+}
+.btn-orange{
+  background:linear-gradient(135deg, var(--orange-600), var(--orange-400)); color:#2b1200; border:none;
+}
+
+/* ---------- Glass card ---------- */
+.card{
+  background:var(--surface); backdrop-filter:blur(var(--blur)); -webkit-backdrop-filter:blur(var(--blur));
+  border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.card:hover{ transform:translateY(-3px); }
+
+/* ---------- Stat grid ---------- */
+.stat-grid{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:16px;
+}
+.stat-card{ padding:18px 20px; position:relative; overflow:hidden; }
+.stat-card::after{
+  content:""; position:absolute; right:-30px; top:-30px; width:90px; height:90px; border-radius:50%;
+  background:radial-gradient(circle, rgba(52,211,153,0.18), transparent 70%);
+}
+.stat-icon{ font-size:20px; margin-bottom:10px; display:inline-block; }
+.stat-label{ font-size:12.5px; color:var(--text-dim); font-weight:600; letter-spacing:.02em; }
+.stat-value{ font-size:26px; font-weight:800; margin-top:6px; font-family:'JetBrains Mono'; }
+.stat-delta{ font-size:12px; margin-top:6px; font-weight:600; }
+.stat-delta.up{ color:var(--green-500); }
+.stat-delta.down{ color:var(--orange-600); }
+
+/* ---------- Skeleton loading ---------- */
+.skeleton{
+  background:linear-gradient(90deg, rgba(125,150,140,0.12) 25%, rgba(125,150,140,0.22) 37%, rgba(125,150,140,0.12) 63%);
+  background-size:400% 100%; animation:shimmer 1.4s ease infinite; border-radius:8px;
+}
+@keyframes shimmer{ 0%{background-position:100% 0;} 100%{background-position:-100% 0;} }
+.skel-line{ height:14px; width:60%; margin-bottom:8px; }
+.skel-value{ height:26px; width:80px; }
+
+/* ---------- Empty state ---------- */
+.empty-state{
+  text-align:center; padding:60px 20px; color:var(--text-dim);
+}
+.empty-state .glyph{ font-size:42px; margin-bottom:14px; }
+.empty-state h3{ color:var(--text); font-size:18px; margin-bottom:6px; }
+.empty-state p{ font-size:14px; max-width:400px; margin:0 auto; }
+
+/* ---------- Charts grid ---------- */
+.chart-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(420px,1fr)); gap:18px; }
+.chart-card{ padding:20px; }
+.chart-card h4{ font-size:15px; font-weight:700; margin-bottom:4px; }
+.chart-card .chart-note{ font-size:12px; color:var(--text-faint); margin-bottom:12px; }
+.chart-wrap{ position:relative; height:280px; }
+.chart-wrap.tall{ height:340px; }
+
+/* ---------- Health score gauge (signature element) ---------- */
+.score-panel{ display:flex; align-items:center; gap:28px; padding:24px; flex-wrap:wrap; }
+.gauge-wrap{ position:relative; width:180px; height:180px; flex-shrink:0; }
+.gauge-wrap svg{ transform:rotate(-90deg); }
+.gauge-bg{ fill:none; stroke:var(--border); stroke-width:14; }
+.gauge-fg{ fill:none; stroke-width:14; stroke-linecap:round; stroke:url(#scoreGradient);
+  transition:stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1); }
+.gauge-center{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.gauge-score{ font-family:'JetBrains Mono'; font-size:34px; font-weight:700; }
+.gauge-label{ font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.08em; margin-top:2px; }
+.score-info{ flex:1; min-width:220px; }
+.score-badge{ display:inline-block; padding:5px 12px; border-radius:100px; font-size:12.5px; font-weight:700; margin-bottom:10px; }
+.score-badge.excellent{ background:rgba(52,211,153,0.18); color:var(--green-700); }
+.score-badge.good{ background:rgba(52,211,153,0.14); color:var(--green-500); }
+.score-badge.average{ background:rgba(251,146,60,0.16); color:var(--orange-600); }
+.score-badge.poor{ background:rgba(226,60,60,0.14); color:#c23030; }
+.score-desc{ color:var(--text-dim); font-size:13.5px; line-height:1.5; }
+
+/* ---------- AI insights ---------- */
+.ai-card{ padding:22px; position:relative; overflow:hidden; }
+.ai-card::before{
+  content:""; position:absolute; inset:0; opacity:.5; pointer-events:none;
+  background:radial-gradient(circle at 100% 0%, rgba(251,146,60,0.14), transparent 55%),
+             radial-gradient(circle at 0% 100%, rgba(52,211,153,0.14), transparent 55%);
+}
+.ai-head{ display:flex; align-items:center; gap:10px; margin-bottom:14px; position:relative; }
+.ai-orb{
+  width:34px; height:34px; border-radius:50%; flex-shrink:0;
+  background:conic-gradient(var(--green-400), var(--orange-400), var(--green-400));
+  animation:spin 6s linear infinite;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.ai-title{ font-weight:700; font-size:15px; }
+.ai-list{ list-style:none; display:flex; flex-direction:column; gap:10px; position:relative; }
+.ai-list li{
+  display:flex; gap:10px; align-items:flex-start; font-size:13.5px; color:var(--text-dim);
+  background:var(--surface-solid); border:1px solid var(--border); padding:10px 14px; border-radius:12px;
+  animation:fadeUp .5s ease both;
+}
+.ai-list li b{ color:var(--text); }
+@keyframes fadeUp{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:translateY(0);} }
+
+/* ---------- Notifications ---------- */
+.notif-stack{ display:flex; flex-direction:column; gap:10px; }
+.notif{ padding:14px 16px; border-radius:12px; font-size:13.5px; display:flex; gap:10px; align-items:flex-start; border:1px solid var(--border); }
+.notif.success{ background:rgba(52,211,153,0.10); }
+.notif.warn{ background:rgba(251,146,60,0.12); }
+.notif.info{ background:rgba(125,150,140,0.10); }
+
+/* ---------- Footer ---------- */
+.footer{ padding:40px 0 60px; text-align:center; color:var(--text-faint); font-size:13px; }
+.footer .brand-sub{ margin:14px auto; }
+
+/* ---------- Utility ---------- */
+.grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+@media (max-width:800px){ .grid-2{ grid-template-columns:1fr; } .score-panel{ flex-direction:column; align-items:flex-start; } }
+.text-dim{ color:var(--text-dim); }
+.hidden{ display:none !important; }
+
+/* scrollbar */
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-thumb{ background:var(--border); border-radius:10px; }
+</style>
+</head>
+<body data-theme="light">
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="brand">
+      <div class="brand-mark">NS</div>
+      <div>
+        <div class="brand-text">Nutri<span>Scan</span>AI</div>
+        <div class="brand-sub"></div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#overview" class="active">Overview</a>
+      <a href="#weekly">Weekly</a>
+      <a href="#monthly">Monthly</a>
+      <a href="#health-score">Health Score</a>
+      <a href="#insights">AI Insights</a>
+      <a href="#charts">Charts</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" title="Toggle dark/light mode">🌙</button>
+      <div class="user-chip" id="userChip">
+        <div class="user-avatar" id="userAvatar">–</div>
+        <span id="userEmailLabel">Loading…</span>
+      </div>
+      <button class="icon-btn" id="logoutBtn" title="Log out">⎋</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- ===================================================
+       HERO
+  ==================================================== -->
+  <header class="hero" id="overview">
+    <h1 class="hero-title">Your nutrition, <span class="accent">scanned &amp; scored.</span></h1>
+    <p class="hero-sub">A live view of every meal you've scanned — calories, macros, junk-food exposure, and an AI-generated health score, updated in real time from your Supabase data.</p>
+    <div class="hero-meta">
+      <span class="pill"><span class="dot"></span> <span id="lastSyncLabel">Syncing…</span></span>
+      <span class="pill" id="activeDaysPill">— active days this month</span>
+      <span class="pill" id="totalScansPill">— total scans</span>
+    </div>
+  </header>
+
+  <!-- ===================================================
+       EMPTY STATE (shown when user has zero scans)
+  ==================================================== -->
+  <section id="emptyStateSection" class="section hidden">
+    <div class="card empty-state">
+      <div class="glyph">🍽️</div>
+      <h3>No scans yet</h3>
+      <p>Once you scan your first meal with the NutriScanAI app, your stats, charts, and health score will appear here automatically.</p>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       MAIN DASHBOARD (hidden until data loads / hidden if empty)
+  ==================================================== -->
+  <div id="dashboardContent">
+
+    <!-- ---------- Stat cards ---------- -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Live totals</div>
+          <div class="section-title">Dashboard Statistics</div>
+        </div>
+        <div class="section-actions">
+          <button class="btn" id="refreshBtn">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="stat-grid" id="statGrid"><!-- injected --></div>
+    </section>
+
+    <!-- ---------- Health score ---------- -->
+    <section class="section" id="health-score">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Scored out of 100</div>
+          <div class="section-title">Health Score</div>
+        </div>
+      </div>
+      <div class="card score-panel">
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 180 180" width="180" height="180">
+            <defs>
+              <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#fb923c"/>
+              </linearGradient>
+            </defs>
+            <circle class="gauge-bg" cx="90" cy="90" r="78"></circle>
+            <circle class="gauge-fg" id="gaugeFg" cx="90" cy="90" r="78"
+              stroke-dasharray="490" stroke-dashoffset="490"></circle>
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-score" id="gaugeScore">–</div>
+            <div class="gauge-label">/ 100</div>
+          </div>
+        </div>
+        <div class="score-info">
+          <div class="score-badge" id="scoreBadge">Calculating…</div>
+          <p class="score-desc" id="scoreDesc">Your health score reflects calorie balance, fat intake, junk-food frequency, protein sufficiency, and meal balance across your recent scans.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Weekly report ---------- -->
+    <section class="section" id="weekly">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Last 7 days</div>
+          <div class="section-title">Weekly Report</div>
+        </div>
+        <div class="section-actions">
+          <button class="btn" id="downloadWeeklyBtn">⬇ Download weekly report</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card chart-card">
+          <h4>Calories — Line Chart</h4>
+          <div class="chart-note">Daily calorie intake, last 7 days</div>
+          <div class="chart-wrap"><canvas id="weeklyLineChart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <h4>Calories — Area Chart</h4>
+          <div class="chart-note">Cumulative shape of the week</div>
+          <div class="chart-wrap"><canvas id="weeklyAreaChart"></canvas></div>
+        </div>
+      </div>
+      <div class="stat-grid" style="margin-top:16px;" id="weeklySummaryGrid"><!-- injected --></div>
+    </section>
+
+    <!-- ---------- Monthly report ---------- -->
+    <section class="section" id="monthly">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Last 30 days · 6 month trend</div>
+          <div class="section-title">Monthly Report</div>
+        </div>
+        <div class="section-actions">
+          <button class="btn" id="downloadMonthlyBtn">⬇ Download monthly report</button>
+          <button class="btn btn-orange" id="exportPdfBtn">⬇ Export full report (PDF)</button>
+        </div>
+      </div>
+      <div class="chart-grid">
+        <div class="card chart-card">
+          <h4>Monthly Calorie Trend</h4>
+          <div class="chart-note">Chart.js bar chart, 6 months</div>
+          <div class="chart-wrap"><canvas id="monthlyCalorieChart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <h4>Protein / Fat / Carb Trend</h4>
+          <div class="chart-note">Chart.js multi-line, 6 months</div>
+          <div class="chart-wrap"><canvas id="monthlyMacroChart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <h4>Interactive Monthly Trend</h4>
+          <div class="chart-note">Plotly — zoom, pan, hover</div>
+          <div class="chart-wrap tall" id="plotlyMonthlyTrend"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Junk food analysis ---------- -->
+    <section class="section" id="junk">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Category breakdown</div>
+          <div class="section-title">Junk Food Analysis</div>
+        </div>
+      </div>
+      <div class="chart-grid">
+        <div class="card chart-card">
+          <h4>Junk vs. Balanced — Pie Chart</h4>
+          <div class="chart-note">Share of total scans</div>
+          <div class="chart-wrap"><canvas id="junkPieChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div style="padding:20px;">
+            <h4 style="margin-bottom:14px;">Junk Food Counters</h4>
+            <div class="stat-grid" id="junkStatGrid"><!-- injected --></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- AI Insights ---------- -->
+    <section class="section" id="insights">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Generated from your data</div>
+          <div class="section-title">AI Health Assistant &amp; Insights</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card ai-card">
+          <div class="ai-head"><div class="ai-orb"></div><div class="ai-title">AI Insights</div></div>
+          <ul class="ai-list" id="aiInsightsList"><!-- injected --></ul>
+        </div>
+        <div class="card" style="padding:22px;">
+          <div class="ai-head"><div class="ai-orb" style="animation-duration:9s;"></div><div class="ai-title">Notifications</div></div>
+          <div class="notif-stack" id="notifStack"><!-- injected --></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Nutrition insights + Predictions ---------- -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Behavioural summary</div>
+          <div class="section-title">Nutrition Insights</div>
+        </div>
+      </div>
+      <div class="stat-grid" id="nutritionInsightsGrid"><!-- injected --></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Simple trend projection</div>
+          <div class="section-title">Future Predictions</div>
+        </div>
+      </div>
+      <div class="stat-grid" id="predictionGrid"><!-- injected --></div>
+    </section>
+
+    <!-- ---------- Charts: full set ---------- -->
+    <section class="section" id="charts">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Full visual suite</div>
+          <div class="section-title">Charts</div>
+        </div>
+      </div>
+      <div class="chart-grid">
+        <div class="card chart-card">
+          <h4>Nutrition Balance — Radar</h4>
+          <div class="chart-note">Protein / Carbs / Fat / Calories / Junk vs. targets</div>
+          <div class="chart-wrap"><canvas id="radarChart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <h4>Top Foods — Sunburst</h4>
+          <div class="chart-note">Plotly interactive sunburst</div>
+          <div class="chart-wrap tall" id="plotlyTopFoodsSunburst"></div>
+        </div>
+        <div class="card chart-card">
+          <h4>Calorie Contribution — Sunburst</h4>
+          <div class="chart-note">Category → food → calories</div>
+          <div class="chart-wrap tall" id="plotlyCalorieSunburst"></div>
+        </div>
+        <div class="card chart-card" style="grid-column:1 / -1;">
+          <h4>Daily Scan Heatmap</h4>
+          <div class="chart-note">Scans per day, last 6 months</div>
+          <div class="chart-wrap tall" id="plotlyHeatmap"></div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /#dashboardContent -->
+
+</div><!-- /.container -->
+
+<footer class="footer">
+  <div class="brand-sub" style="width:60px; height:3px; margin-left:auto; margin-right:auto;"></div>
+  <p>NutriScanAI uses AI-powered nutrition analysis to provide personalized dietary insights, weekly reports, monthly reports, health scoring, and intelligent food recommendations.</p>
+</footer>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
